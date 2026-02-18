@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>BeStaHaxYT - Staff Manager / BeStaHaxYT ❤️</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap');
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    padding: 25px;
+    background: linear-gradient(135deg, #8B0000, #000000); /* Red to black gradient */
+    color: #fff;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .title {
+    color: #FF6347; /* Tomato red for contrast */
+    margin: 0;
+    font-weight: 700;
+    font-size: 2.5rem;
+    transition: color 0.3s ease;
+  }
+  .title:hover {
+    color: #ff4500; /* Orange Red on hover */
+  }
+
+  h2 {
+    color: #f0a299;
+    font-weight: 400;
+    margin-top: 0.5rem;
+  }
+
+  nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    background-color: rgba(255, 69, 0, 0.15); /* semi-transparent dark red */
+    padding: 12px 0;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(255, 69, 0, 0.5);
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+  }
+
+  nav a {
+    color: #FF6347;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  nav a:hover,
+  nav a:focus {
+    background-color: #FF6347;
+    color: white;
+    outline: none;
+  }
+
+  .spdm-link {
+    margin: 0 30px;
+    font-weight: 700;
+  }
+
+  main {
+    max-width: 700px;
+    margin: 0 auto 40px;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #f0d6d6;
+    text-align: center;
+  }
+
+  footer {
+    text-align: center;
+    background-color: rgba(255, 69, 0, 0.15);
+    padding: 15px 10px;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    box-shadow: 0 -1px 6px rgba(255, 69, 0, 0.25);
+    margin-top: auto;
+    user-select: none;
+    color: #FF6347;
+  }
+
+  button#toggleFormat {
+    margin-top: 10px;
+    border: none;
+    background-color: #FF6347;
+    color: white;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.25s ease;
+  }
+
+  button#toggleFormat:hover,
+  button#toggleFormat:focus {
+    background-color: #ff4500;
+    outline: none;
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    nav {
+      gap: 12px;
+    }
+    .spdm-link {
+      margin: 0 12px;
+    }
+    header h1 {
+      font-size: 1.8rem;
+    }
+    main {
+      font-size: 1rem;
+    }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1 class="title">Welcome to BeStHaXYT OFFICIAL Gucciest Website</h1>
+  <h2>Server Manager / Arceus X</h2>
+</header>
+<nav>
+  <a href="https://youtube.com/@BeStHaXYT?si=D-7J34d9P01TbJYi" target="_blank" rel="noopener noreferrer">YouTube</a>
+  <a href="https://discord.gg/cDxqbMzFQb" target="_blank" rel="noopener noreferrer">My Discord</a>
+  <span class="spdm-link">
+    <a href="https://spdmteam.com" target="_blank" rel="noopener noreferrer">SPDM Website</a>
+  </span>
+  <a href="https://discord.gg/lugia" target="_blank" rel="noopener noreferrer">Arceus X Discord</a>
+</nav>
+<main>
+  <p>Welcome to the official website of BeStaHaxYT, Here you can find links to our YouTube channels, Discord servers and more!</p>
+</main>
+<footer>
+  <p>&copy; 2026 BeStHaX | Arceus X Team | Current UTC Time: <span id="currentTime"></span></p>
+  <button id="toggleFormat">Toggle 12/24 Hour</button>
+</footer>
+<script>
+  let use24Hour = true;
+
+  function showTime() {
+    const now = new Date();
+    let timeString;
+    if (use24Hour) {
+      timeString = now.toUTCString().slice(17, 25) + " UTC";
+    } else {
+      let hours = now.getUTCHours();
+      const minutes = now.getUTCMinutes();
+      const seconds = now.getUTCSeconds();
+      const ampm = hours >= 12 ? "PM" : "AM";
+      hours = hours % 12 || 12;
+      timeString =
+        `${String(hours).padStart(2, "0")}:${String(minutes).padStart(2, "0")}` +
+        `:${String(seconds).padStart(2, "0")} ${ampm} UTC`;
+    }
+    document.getElementById("currentTime").textContent = timeString;
+  }
+
+  document.getElementById("toggleFormat").addEventListener("click", () => {
+    use24Hour = !use24Hour;
+    showTime();
+  });
+
+  showTime();
+  setInterval(showTime, 1000);
+</script>
+</body>
+</html>
